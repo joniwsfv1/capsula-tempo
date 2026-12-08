@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#10152b"><title>Cápsula do Tempo</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--text:#eef1ff;--muted:#a8b2ce;--line:#293451;--accent:#a8b8ff;--accent2:#d8c5ff;--gold:#e5c994;--green:#8ee0bd;--red:#ff9b9b}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -10%,#35416b,transparent 55%),linear-gradient(180deg,#0c1021,#10152b 70%,#0b1020);color:var(--text);font-family:"DM Sans",sans-serif;line-height:1.6}
+h1,h2,h3{font-family:"Playfair Display",serif;margin:0}
+h1{font-size:clamp(2.2rem,6vw,4rem);line-height:1.1;letter-spacing:-.02em}
+.bar{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:10px 18px;background:#0c1021ee;border-bottom:1px solid var(--line)}
+.brand{font-family:"Playfair Display",serif;font-weight:700;font-size:1.15rem;color:var(--text);text-decoration:none}
+.burger{width:46px;height:46px;padding:0;display:grid;place-items:center;font-size:1.5rem}
+.menu{position:absolute;right:14px;top:62px;min-width:220px;background:#151c35;border:1px solid var(--line);border-radius:14px;padding:8px;box-shadow:0 20px 50px #0008}
+.menu a{display:block;padding:13px 14px;border-radius:10px;color:var(--text);text-decoration:none;font-weight:600}
+.menu a:hover,.menu a.on{background:#202b49}
+main{width:min(900px,100%);margin:auto;padding:20px 18px 60px}
+header.hero{text-align:center;padding:26px 0 18px}header.hero p{color:var(--muted);max-width:560px;margin:12px auto}
+.card{background:linear-gradient(145deg,#1a223d,#121930);border:1px solid var(--line);border-radius:20px;padding:clamp(20px,4vw,32px);box-shadow:0 20px 50px #0003;margin-bottom:18px}
+label{display:block;font-weight:600;margin:14px 0 6px}
+input,textarea{width:100%;background:#0c1327;border:1px solid #394666;border-radius:12px;padding:13px 14px;color:var(--text);font:inherit;font-size:1rem}
+input:focus,textarea:focus,select:focus,button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+textarea{min-height:200px;resize:vertical;line-height:1.7}
+.row{display:grid;grid-template-columns:2fr 1fr;gap:14px}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+button{border:1px solid #394767;border-radius:12px;padding:12px 18px;font:inherit;font-weight:700;cursor:pointer;background:#202b49;color:var(--text);min-height:46px}
+button:disabled{opacity:.5;cursor:wait}
+.primary{background:linear-gradient(135deg,#b9c7ff,#d8c5ff);color:#14182d;border-color:transparent}
+.danger{color:var(--red)}.small{font-size:.9rem;color:var(--muted)}.error{color:var(--red);min-height:1.4em;margin-top:8px}
+.ok{margin-top:14px;padding:14px;border-radius:12px;background:#102d2a;border:1px solid #2c6356;color:var(--green)}
+footer{margin:30px auto 0;max-width:900px;padding:22px 18px;border-top:1px solid var(--line);text-align:center;color:var(--muted);font-size:.88rem}
+.meta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.tag{font-size:.8rem;padding:3px 10px;border-radius:99px;border:1px solid var(--line)}.tag.on{color:var(--green)}.tag.off{color:var(--red)}.tag.wait{color:var(--gold)}
+.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:end}.tools>*{flex:1 1 180px}
+/* mural / TV */
+#p-mural{text-align:center;min-height:70vh;display:flex;flex-direction:column;justify-content:center}
+.big{font-family:"Playfair Display",serif;font-size:clamp(3rem,12vw,9rem);color:var(--gold);line-height:1}
+.letter{max-width:1100px;margin:0 auto 18px;text-align:left}
+.letter p{font-size:clamp(1.2rem,2.6vw,2.4rem);line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere;margin:0 0 24px}
+.letter h2{font-size:clamp(1.4rem,3vw,2.6rem);color:var(--accent2)}
+.nav{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+@media(min-width:1200px){main{width:min(1300px,100%)}#p-escrever,#p-admin{max-width:900px;margin:auto}}
+@media(max-width:600px){.row{grid-template-columns:1fr}.actions button{flex:1 1 100%}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<div class="bar"><a class="brand" href="#escrever">Cápsula do Tempo</a>
+ <button class="burger" id="burger" aria-label="Abrir menu" aria-expanded="false">☰</button>
+ <nav class="menu" id="menu" hidden>
+  <a href="#escrever" data-p="escrever">✉️ Escrever carta</a>
+  <a href="#mural" data-p="mural">📺 Revelação</a>
+  <a href="#admin" data-p="admin" id="mAdmin">🔐 Login</a>
+ </nav></div>
+<main>
+<!-- PÁGINA: ESCREVER -->
+<section id="p-escrever">
+ <header class="hero"><h1>Cápsula do Tempo</h1><p>Escreva uma carta com o que você está vivendo e sonhando. Ela será guardada e aberta na apresentação da eletiva.</p></header>
+ <div class="card">
+  <div class="row">
+   <div><label for="nome">Seu nome</label><input id="nome" maxlength="80" autocomplete="off" placeholder="Ex.: João Paulo"></div>
+   <div><label for="sala">Sala</label><input id="sala" maxlength="40" autocomplete="off" placeholder="Ex.: 5º ano A"></div>
+  </div>
+  <label for="mensagem">Sua carta</label>
+  <textarea id="mensagem" maxlength="1500" placeholder="Querido eu do futuro..."></textarea>
+  <div class="small" id="count">0 / 1500 (mínimo 20)</div>
+  <div class="error" id="error" role="alert"></div>
+  <div class="actions"><button class="primary" id="send">Enviar carta</button></div>
+  <div class="ok" id="ok" hidden role="status">✓ Carta enviada! Ela está guardada na cápsula. Pode entregar o tablet para o próximo colega.</div>
+ </div>
+</section>
+<!-- PÁGINA: REVELAÇÃO (TV) -->
+<section id="p-mural" hidden>
+ <div id="mwait"><h1>Cápsula do Tempo</h1><p class="small" id="mmsg">Carregando...</p><div class="big" id="clock"></div></div>
+ <div id="mshow" hidden><div class="card letter"><p id="txt"></p><h2 id="who"></h2><div class="small" id="pos"></div></div>
+  <div class="nav"><button id="prev">◀ Anterior</button><button id="pause">Pausar</button><button id="next">Próxima ▶</button><button id="full">Tela cheia</button></div></div>
+</section>
+<!-- PÁGINA: LOGIN / PAINEL -->
+<section id="p-admin" hidden>
+ <header class="hero"><h1>Painel</h1></header>
+ <div class="card" id="login"><label for="em">E-mail do administrador</label><input id="em" type="email" autocomplete="username">
+  <label for="pw">Senha</label><input id="pw" type="password" autocomplete="current-password">
+  <div class="error" id="lerr" role="alert"></div><div class="actions"><button class="primary" id="enter">Entrar</button></div></div>
+ <div id="panel" hidden>
+  <div class="card"><h3>Horário de revelação</h3><p class="small">Vale para todas as cartas que não tiverem horário próprio.</p>
+   <div class="tools"><div><label for="gl">Data e hora</label><input id="gl" type="datetime-local"></div>
+   <button class="primary" id="gsave">Salvar horário</button><button id="gnow">Revelar agora</button><button id="gclear">Lacrar</button><button id="out">Sair</button></div>
+   <div class="ok" id="gok" hidden></div></div>
+  <div class="small" id="total"></div><div id="list"></div>
+ </div>
+</section>
+</main>
+<footer>© 2026 Jonathan Tenório — Todos os direitos reservados.<br>Criado por Jonathan Tenório, Brenda Cardoso, Beatriz Gava e Marina Lucenat.</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script>
+// ====== COLE AQUI os dados do Supabase (Project URL e Publishable key) ======
+const SUPABASE_URL = "https://bywfubqhljrymebpgeyx.supabase.co/rest/v1/";
+const SUPABASE_KEY = "sb_publishable_IYWQf_zAagDOjtFJh3Fg2g_-k45QwCv";
+// ============================================================================
+const db = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+const $=id=>document.getElementById(id);
+const pages=["escrever","mural","admin"];let cur="escrever",logged=false;
+
+/* ---------- menu e páginas ---------- */
+const menu=$("menu");
+function closeMenu(){menu.hidden=true;$("burger").setAttribute("aria-expanded","false")}
+$("burger").onclick=e=>{e.stopPropagation();menu.hidden=!menu.hidden;$("burger").setAttribute("aria-expanded",String(!menu.hidden))};
+document.addEventListener("click",e=>{if(!menu.contains(e.target))closeMenu()});
+addEventListener("keydown",e=>{if(e.key==="Escape")closeMenu()});
+function route(){
+ let p=location.hash.slice(1);if(!pages.includes(p))p="escrever";cur=p;
+ pages.forEach(x=>$("p-"+x).hidden=x!==p);
+ menu.querySelectorAll("a").forEach(a=>a.classList.toggle("on",a.dataset.p===p));
+ closeMenu();scrollTo(0,0);
+ if(p==="mural")startMural();if(p==="admin")initAdmin();
+}
+addEventListener("hashchange",route);
+
+/* ---------- página: escrever ---------- */
+const MIN=20;
+$("mensagem").addEventListener("input",()=>$("count").textContent=`${$("mensagem").value.length} / 1500 (mínimo ${MIN})`);
+$("send").onclick=async()=>{
+ const nome=$("nome").value.trim(),sala=$("sala").value.trim(),mensagem=$("mensagem").value.trim();
+ $("error").textContent="";$("ok").hidden=true;
+ if(nome.length<2)return $("error").textContent="Digite seu nome.";
+ if(!sala)return $("error").textContent="Digite a sua sala (ex.: 5º ano A).";
+ if(mensagem.length<MIN)return $("error").textContent=`Escreva pelo menos ${MIN} caracteres na carta.`;
+ $("send").disabled=true;
+ const{error}=await db.from("letters").insert({nome,sala,mensagem});
+ $("send").disabled=false;
+ if(error){console.error(error);return $("error").textContent="Não foi possível enviar ("+error.message+"). Avise o professor."}
+ $("nome").value=$("sala").value=$("mensagem").value="";$("count").textContent="0 / 1500 (mínimo 20)";
+ $("ok").hidden=false;$("ok").scrollIntoView({behavior:"smooth",block:"center"});setTimeout(()=>$("ok").hidden=true,12000);
+};
+
+/* ---------- página: revelação ---------- */
+let L=[],mi=0,reveal=null,paused=false,mTimers=[];
+async function mrefresh(){
+ const s=await db.from("settings").select("reveal_at").single();reveal=s.data&&s.data.reveal_at?new Date(s.data.reveal_at):null;
+ const r=await db.from("letters").select("nome,sala,mensagem").order("created_at");L=r.data||[];
+ if(mi>=L.length)mi=0;mdraw();
+}
+function mdraw(){
+ $("mshow").hidden=!L.length;$("mwait").hidden=!!L.length;
+ if(L.length){const c=L[mi];$("txt").textContent=c.mensagem;$("who").textContent=`${c.nome} — ${c.sala}`;$("pos").textContent=`Carta ${mi+1} de ${L.length}`}
+}
+function mtick(){
+ if(L.length)return;
+ if(!reveal){$("mmsg").textContent="As cartas estão guardadas. Aguarde a revelação.";$("clock").textContent="🔒";return}
+ const ms=reveal-new Date();
+ if(ms<=0){$("mmsg").textContent="Abrindo a cápsula...";$("clock").textContent="";mrefresh();return}
+ const t=Math.floor(ms/1000),p=n=>String(n).padStart(2,"0");
+ $("mmsg").textContent="A cápsula será aberta em";$("clock").textContent=`${p(Math.floor(t/3600))}:${p(Math.floor(t%3600/60))}:${p(t%60)}`;
+}
+const go=d=>{if(L.length){mi=(mi+d+L.length)%L.length;mdraw()}};
+function startMural(){
+ mTimers.forEach(clearInterval);mrefresh();
+ mTimers=[setInterval(mtick,1000),setInterval(()=>{if(!paused&&cur==="mural")go(1)},15000),setInterval(()=>{if(cur==="mural")mrefresh()},20000)];
+}
+$("prev").onclick=()=>go(-1);$("next").onclick=()=>go(1);
+$("pause").onclick=()=>{paused=!paused;$("pause").textContent=paused?"Continuar":"Pausar"};
+$("full").onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();
+addEventListener("keydown",e=>{if(cur!=="mural")return;if(e.key==="ArrowRight")go(1);if(e.key==="ArrowLeft")go(-1)});
+
+/* ---------- página: login / painel ---------- */
+const loc=iso=>{if(!iso)return"";const d=new Date(iso);d.setMinutes(d.getMinutes()-d.getTimezoneOffset());return d.toISOString().slice(0,16)};
+const iso=v=>v?new Date(v).toISOString():null;
+const fmt=d=>new Date(d).toLocaleString("pt-BR",{dateStyle:"short",timeStyle:"short"});
+function setLogged(v){logged=v;$("login").hidden=v;$("panel").hidden=!v;$("mAdmin").textContent=v?"🔐 Painel do admin":"🔐 Login"}
+async function initAdmin(){const{data}=await db.auth.getSession();setLogged(!!data.session);if(data.session)await load()}
+$("enter").onclick=async()=>{
+ $("lerr").textContent="";
+ const{error}=await db.auth.signInWithPassword({email:$("em").value.trim(),password:$("pw").value});
+ if(error){console.error(error);$("lerr").textContent=/invalid login/i.test(error.message)?"E-mail ou senha incorretos.":"Erro: "+error.message;return}
+ $("pw").value="";setLogged(true);load();
+};
+$("out").onclick=async()=>{await db.auth.signOut();setLogged(false);location.hash="#escrever"};
+async function setG(v,msg){const{error}=await db.from("settings").update({reveal_at:v}).eq("id",1);
+ $("gok").hidden=false;$("gok").textContent=error?"Erro ao salvar: "+error.message:msg;load()}
+$("gsave").onclick=()=>$("gl").value?setG(iso($("gl").value),"Horário salvo."):alert("Escolha data e hora.");
+$("gnow").onclick=()=>setG(new Date().toISOString(),"Cartas reveladas agora.");
+$("gclear").onclick=()=>setG(null,"Cápsula lacrada.");
+async function load(){
+ const g=await db.from("settings").select("reveal_at").single();const G=g.data?g.data.reveal_at:null;$("gl").value=loc(G);
+ const{data,error}=await db.from("letters").select("*").order("created_at",{ascending:false});
+ if(error){$("total").textContent="Erro ao carregar: "+error.message;return}
+ $("total").textContent=`${data.length} carta(s). Horário geral: ${G?fmt(G):"não definido"}`;
+ const list=$("list");list.innerHTML="";
+ data.forEach(c=>{
+  const eff=c.reveal_at||G,st=c.hidden?["Oculta","off"]:!eff?["Lacrada","wait"]:new Date(eff)<=new Date()?["Revelada","on"]:["Aguardando","wait"];
+  const el=document.createElement("article");el.className="card";
+  el.innerHTML=`<div class="meta"><strong class="n"></strong><span class="tag ${st[1]}">${st[0]}</span></div><div class="small">Enviada em ${fmt(c.created_at)}</div>
+  <label>Nome</label><input class="fn" maxlength="80"><label>Sala</label><input class="fs" maxlength="40">
+  <label>Carta</label><textarea class="fm" maxlength="1500"></textarea>
+  <label>Horário só desta carta (opcional)</label><input class="fr" type="datetime-local">
+  <div class="actions"><button class="primary sv">Salvar</button><button class="hd"></button><button class="danger dl">Apagar</button></div>`;
+  el.querySelector(".n").textContent=`${c.nome} — ${c.sala}`;
+  el.querySelector(".fn").value=c.nome;el.querySelector(".fs").value=c.sala;el.querySelector(".fm").value=c.mensagem;el.querySelector(".fr").value=loc(c.reveal_at);
+  el.querySelector(".hd").textContent=c.hidden?"Mostrar":"Ocultar";
+  const upd=async f=>{const{error}=await db.from("letters").update(f).eq("id",c.id);if(error)alert("Erro ao salvar: "+error.message);else load()};
+  el.querySelector(".sv").onclick=()=>upd({nome:el.querySelector(".fn").value.trim(),sala:el.querySelector(".fs").value.trim(),mensagem:el.querySelector(".fm").value.trim(),reveal_at:iso(el.querySelector(".fr").value)});
+  el.querySelector(".hd").onclick=()=>upd({hidden:!c.hidden});
+  el.querySelector(".dl").onclick=async()=>{if(confirm("Apagar esta carta para sempre?")){await db.from("letters").delete().eq("id",c.id);load()}};
+  list.append(el)});
+}
+db.auth.getSession().then(({data})=>setLogged(!!data.session));
+route();
+</script></body></html>
